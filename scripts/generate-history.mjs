@@ -1,9 +1,9 @@
-import {readFileSync,writeFileSync,renameSync,mkdirSync} from "node:fs";
+import {readFileSync,writeFileSync,renameSync,mkdirSync,rmSync} from "node:fs";
 import {dirname,resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 function parse(md) {
   const lines=md.replace(/\r\n/g,"\n").trim().split("\n");
-  if(lines.shift()!=="# JSONOTE — Integrated development history")throw Error("Invalid title");
+  if(lines.shift()!=="# JSONOTE · Integrated development history")throw Error("Invalid title");
   const sections=[], ids=new Set(), evidence=new Set(), locales=["ko","en","ja"];
   let i=0;
   function skip(){while(lines[i]==="")i++}
@@ -37,7 +37,7 @@ function parse(md) {
   return sections;
 }
 function render(sections){
-  return `// Generated from docs/development/integrated-history.md. Do not edit.\nconst sections = ${JSON.stringify(sections,null,2)} as const;\nconst languages = [{code:"ko",label:"한국어"},{code:"en",label:"English"},{code:"ja",label:"日本語"}] as const;\n\nexport default function HistoryPage() {\n  return <main style={{height:"100dvh",overflowY:"auto",padding:"clamp(1rem, 4vw, 3rem)",background:"var(--bg-primary)",color:"var(--text-primary)",fontFamily:"var(--font-family-primary)",lineHeight:1.8,overflowWrap:"anywhere"}}>\n    <div style={{maxWidth:800,margin:"0 auto"}}>\n      <h1 lang="en" style={{fontSize:"clamp(1.5rem, 4vw, 2.25rem)"}}>JSONOTE — Integrated development history</h1>\n      <nav aria-label="Language" style={{display:"flex",flexWrap:"wrap",gap:"1rem",marginBlock:"1rem"}}>{languages.map(({code,label})=><a key={code} href={"#"+code} lang={code} hrefLang={code}>{label}</a>)}</nav>\n      {languages.map(({code,label})=><article key={code} id={code} lang={code} style={{marginBlock:"2rem"}}>\n        <h2 style={{fontSize:"1.4rem",marginBlock:"1rem"}}>{label}</h2>\n        {sections.map(section=><section key={section.id} className="glass-card" style={{padding:"clamp(1rem, 3vw, 1.5rem)",marginBlock:"1rem"}}>\n          <h3 style={{fontSize:"1.1rem",marginBottom:".7rem"}}>{section.translations[code].title}</h3>\n          {section.translations[code].paragraphs.map((p,i)=><p key={i} style={{marginBlock:".5rem"}}>{p}</p>)}\n          <ul style={{display:"flex",flexWrap:"wrap",gap:"1rem",listStyle:"none",marginTop:".75rem"}}>{section.refs.map(ref=><li key={ref.id}><a href={ref.url}>{ref.id}</a></li>)}</ul>\n        </section>)}\n      </article>)}\n      <a href="/" aria-label="JSONOTE home">JSONOTE ↗</a>\n    </div>\n  </main>;\n}\n`;
+  return `// Generated from docs/development/integrated-history.md. Do not edit.\nconst sections = ${JSON.stringify(sections,null,2)} as const;\nconst languages = [{code:"ko",label:"한국어"},{code:"en",label:"English"},{code:"ja",label:"日本語"}] as const;\n\nexport default function HistoryPage() {\n  return <main className="history-page">\n    <div className="history-container">\n      <h1 lang="en" className="history-title">JSONOTE · Integrated development history</h1>\n      <nav aria-label="Language" className="history-nav">{languages.map(({code,label})=><a key={code} href={"#"+code} lang={code} hrefLang={code}>{label}</a>)}</nav>\n      {languages.map(({code,label})=><article key={code} id={code} lang={code} className="history-language">\n        <h2 className="history-language-title">{label}</h2>\n        {sections.map(section=><section key={section.id} className="glass-card history-section">\n          <h3 className="history-section-title">{section.translations[code].title}</h3>\n          {section.translations[code].paragraphs.map((p,i)=><p key={i} className="history-paragraph">{p}</p>)}\n          <ul className="history-evidence">{section.refs.map(ref=><li key={ref.id}><a href={ref.url}>{ref.id}</a></li>)}</ul>\n        </section>)}\n      </article>)}\n      <a href="/" aria-label="JSONOTE home">JSONOTE ↗</a>\n    </div>\n  </main>;\n}\n`;
 }
 export {parse,render};
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
@@ -45,6 +45,6 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const target=new URL("../src/app/history/page.tsx",import.meta.url);
   const result=render(parse(readFileSync(source,"utf8")));
   if(process.argv.includes("--check")){if(readFileSync(target,"utf8")!==result)throw Error("Stale generated history");}
-  else {mkdirSync(dirname(fileURLToPath(target)),{recursive:true});const tmp=new URL("./page.tsx.tmp",target);writeFileSync(tmp,result,"utf8");renameSync(tmp,target);}
+  else {mkdirSync(dirname(fileURLToPath(target)),{recursive:true});const tmp=new URL("./page.tsx."+process.pid+".tmp",target);try{writeFileSync(tmp,result,"utf8");renameSync(tmp,target);}finally{rmSync(tmp,{force:true});}}
   console.log("history: "+(process.argv.includes("--check")?"checked":"generated"));
 }

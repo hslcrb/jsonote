@@ -214,16 +214,16 @@ const sections = [
 const languages = [{code:"ko",label:"한국어"},{code:"en",label:"English"},{code:"ja",label:"日本語"}] as const;
 
 export default function HistoryPage() {
-  return <main style={{height:"100dvh",overflowY:"auto",padding:"clamp(1rem, 4vw, 3rem)",background:"var(--bg-primary)",color:"var(--text-primary)",fontFamily:"var(--font-family-primary)",lineHeight:1.8,overflowWrap:"anywhere"}}>
-    <div style={{maxWidth:800,margin:"0 auto"}}>
-      <h1 lang="en" style={{fontSize:"clamp(1.5rem, 4vw, 2.25rem)"}}>JSONOTE — Integrated development history</h1>
-      <nav aria-label="Language" style={{display:"flex",flexWrap:"wrap",gap:"1rem",marginBlock:"1rem"}}>{languages.map(({code,label})=><a key={code} href={"#"+code} lang={code} hrefLang={code}>{label}</a>)}</nav>
-      {languages.map(({code,label})=><article key={code} id={code} lang={code} style={{marginBlock:"2rem"}}>
-        <h2 style={{fontSize:"1.4rem",marginBlock:"1rem"}}>{label}</h2>
-        {sections.map(section=><section key={section.id} className="glass-card" style={{padding:"clamp(1rem, 3vw, 1.5rem)",marginBlock:"1rem"}}>
-          <h3 style={{fontSize:"1.1rem",marginBottom:".7rem"}}>{section.translations[code].title}</h3>
-          {section.translations[code].paragraphs.map((p,i)=><p key={i} style={{marginBlock:".5rem"}}>{p}</p>)}
-          <ul style={{display:"flex",flexWrap:"wrap",gap:"1rem",listStyle:"none",marginTop:".75rem"}}>{section.refs.map(ref=><li key={ref.id}><a href={ref.url}>{ref.id}</a></li>)}</ul>
+  return <main className="history-page">
+    <div className="history-container">
+      <h1 lang="en" className="history-title">JSONOTE · Integrated development history</h1>
+      <nav aria-label="Language" className="history-nav">{languages.map(({code,label})=><a key={code} href={"#"+code} lang={code} hrefLang={code}>{label}</a>)}</nav>
+      {languages.map(({code,label})=><article key={code} id={code} lang={code} className="history-language">
+        <h2 className="history-language-title">{label}</h2>
+        {sections.map(section=><section key={section.id} className="glass-card history-section">
+          <h3 className="history-section-title">{section.translations[code].title}</h3>
+          {section.translations[code].paragraphs.map((p,i)=><p key={i} className="history-paragraph">{p}</p>)}
+          <ul className="history-evidence">{section.refs.map(ref=><li key={ref.id}><a href={ref.url}>{ref.id}</a></li>)}</ul>
         </section>)}
       </article>)}
       <a href="/" aria-label="JSONOTE home">JSONOTE ↗</a>

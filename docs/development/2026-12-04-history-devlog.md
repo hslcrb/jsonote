@@ -1,4 +1,4 @@
-# Integrated history development log — 2026-12-04
+# Integrated history development log · 2026-12-04
 
 Baseline: `cf2952ceca621ff737dc1cce1b585269cb1f8b42`. Reviewed the note type, storage implementation, sync/MCP source excerpts, CSS, language context, package and README; inspected an initial commit-list page. This is not exhaustive history research.
 

@@ -216,3 +216,63 @@ a {
     display: none !important;
   }
 }
+
+/* Integrated history: shared layout classes using the application theme tokens. */
+.history-page {
+  height: 100dvh;
+  overflow-y: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-family-primary);
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.history-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.history-title {
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.history-nav,
+.history-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.history-nav {
+  margin-block: 1rem;
+}
+
+.history-language {
+  margin-block: 2rem;
+}
+
+.history-language-title {
+  font-size: 1.4rem;
+  margin-block: 1rem;
+}
+
+.history-section {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  margin-block: 1rem;
+}
+
+.history-section-title {
+  font-size: 1.1rem;
+  margin-bottom: .7rem;
+}
+
+.history-paragraph {
+  margin-block: .5rem;
+}
+
+.history-evidence {
+  list-style: none;
+  margin-top: .75rem;
+}
