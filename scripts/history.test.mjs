@@ -1,0 +1,12 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {parse,render} from "./generate-history.mjs";
+const md=readFileSync(new URL("../docs/development/integrated-history.md",import.meta.url),"utf8");
+test("all locales and evidence",()=>{const s=parse(md);assert.equal(s.length,6);assert.equal(s.flatMap(x=>x.refs).length,15);assert.match(render(s),/lang=\{code\}/);});
+test("a Korean edit changes only its content",()=>{const s=parse(md),t=parse(md.replace("파일을 중심으로 한 노트 모델","파일 중심 노트 모델"));assert.notEqual(render(s),render(t));assert.deepEqual(s[0].translations.en,t[0].translations.en);assert.deepEqual(s[0].translations.ja,t[0].translations.ja);});
+test("missing locale rejected",()=>assert.throws(()=>parse(md.replace("### ja","### xx"))));
+test("unsafe markup rejected",()=>assert.throws(()=>parse(md.replace("README는","<script>README는"))));
+test("unsafe evidence URL rejected",()=>assert.throws(()=>parse(md.replace("https://github.com/hslcrb/jsonote/","javascript:"))));
+test("missing evidence reference rejected",()=>assert.throws(()=>parse(md.replace("제시한다 [E01]","제시한다"))));
+test("numeric parity enforced",()=>assert.throws(()=>parse(md.replace("up to 3 times","up to 4 times"))));
