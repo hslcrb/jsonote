@@ -1,4 +1,4 @@
-# JSONOTE — Integrated development history
+# JSONOTE · Integrated development history
 
 ## S01
 - [E01](https://github.com/hslcrb/jsonote/blob/cf2952ceca621ff737dc1cce1b585269cb1f8b42/README_ko.md)
