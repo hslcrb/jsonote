@@ -1,4 +1,4 @@
-# JSONOTE (v1.0.5)
+# JSONOTE
 
 <p align="center">
   <img src="public/logo.svg" alt="JSONOTE Logo" width="400">
@@ -7,23 +7,21 @@
 [![Korean](https://i.namu.wiki/i/sWPT7gp9y6RDK_9IVVHmBDwc-JIlzbRbxyS_Jy2TUAFm3O97u34B3Y-vJXWbGOAS0aXzDXDLsRP5PffCMB5hdKdrLLZ_TZZlA3WdKP_xgmtX_QZaLZNuMc7tHM1CZBjBGrtlF7numCKhlOQFRN7IaA.svg)](./README_ko.md) [![Japanese](https://i.namu.wiki/i/-6zD4tIyEplQ_Q44rBjydwhDQ1pOaig6biAKN_MiK01bU7T0_4iZg5IVcNyOzzUolTyLp8aAFKrjJhqutcQx74i37kT2DzzsROquAUrnNy7VFmpFuQTccFJT552leCkTpg9LDJgd2xNwWOv5NYZ15g.svg)](./README_ja.md)
 [![Version](https://img.shields.io/github/v/release/hslcrb/jsonote?color=green&label=Version)](https://github.com/hslcrb/jsonote/releases/latest)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Build Status](https://github.com/hslcrb/jsonote/actions/workflows/auto-cd.yml/badge.svg)](https://github.com/hslcrb/jsonote/actions)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](https://github.com/hslcrb/jsonote/releases/latest)
 [![Docker](https://img.shields.io/badge/Docker-ghcr.io-blue)](https://github.com/hslcrb/jsonote/pkgs/container/jsonote)
 
 > **The Ultimate JSON-based Note-taking Application with GitHub Integration & MCP Support.**
 
-**Official First Release: Monday, January 19, 2026 (KST)**
+Source version and runtime requirements are defined in [package.json](package.json). Published releases are listed separately below.
 
 ---
 
-## 🛠️ Installation & Setup (v1.0.5)
+## 🛠️ Installation & Setup
 
-### 1. 💻 Desktop App (Windows, macOS, Linux) - **Recommended**
-The fastest and most stable way to use JSONOTE as a native application. Download from our [Releases Page](../../releases).
-- **Windows**: `JSONOTE-Setup-1.0.5.exe` (Installer) or `.zip` (Portable)
-- **macOS**: `JSONOTE-1.0.5.dmg` (Universal Intel/Apple Silicon) or `.zip`
-- **Linux**: `JSONOTE-1.0.5.AppImage` (Universal Package) or `.tar.gz`
+### 1. 💻 Desktop packages (Windows, macOS, Linux)
+Check the [published releases](https://github.com/hslcrb/jsonote/releases/latest) and their Assets before downloading. As of December 7, 2026, the latest published release, [v1.0.10](https://github.com/hslcrb/jsonote/releases/tag/v1.0.10), has no attached desktop installers. Use the source instructions below to run the app locally.
+
+The repository contains Electron packaging configuration for these platforms. That configuration alone does not establish that installers have been published or tested on every operating system.
 
 ### 2. 🐳 Docker (Containerized Deployment)
 Perfect for hosting your own instance or running instantly:
@@ -86,12 +84,17 @@ npm run start
 ---
 
 ## 📝 Documentations
+- [Integrated development history (KO / EN / JA)](docs/development/integrated-history.md): implementation evidence, historical changes and verification limits.
 - 📘 [Getting Started Guide](./docs/GUIDE.md)
 - ⚙️ [MCP Setup Guide](./docs/MCP_SETUP.md)
 - 🛡️ [Security & Privacy](./docs/SECURITY.md)
 - 🤝 [Contributing Guide](./CONTRIBUTING.md)
 
 ---
+
+## Build and release status
+
+The former Auto-CD workflow is currently preserved as [auto-cd.yml.txt](.github/workflows/auto-cd.yml.txt), outside GitHub Actions' active YAML workflow format. Pushing source does not currently establish that a new desktop package or container image has been built. Check the published release assets and image tag before relying on a binary distribution.
 
 ## ⚖️ License
 Licensed under the **Apache License 2.0**.
