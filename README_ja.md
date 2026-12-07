@@ -1,4 +1,4 @@
-# JSONOTE (v1.0.5)
+# JSONOTE
 
 <p align="center">
   <img src="public/logo.svg" alt="JSONOTE Logo" width="400">
@@ -7,23 +7,21 @@
 [![English](https://img.shields.io/badge/Language-English-blue)](./README.md) [![Korean](https://img.shields.io/badge/Language-Korean-red)](./README_ko.md)
 [![Version](https://img.shields.io/github/v/release/hslcrb/jsonote?color=green&label=Version)](https://github.com/hslcrb/jsonote/releases/latest)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Build Status](https://github.com/hslcrb/jsonote/actions/workflows/auto-cd.yml/badge.svg)](https://github.com/hslcrb/jsonote/actions)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](https://github.com/hslcrb/jsonote/releases/latest)
 [![Docker](https://img.shields.io/badge/Docker-ghcr.io-blue)](https://github.com/hslcrb/jsonote/pkgs/container/jsonote)
 
 > **GitHub統合とMCPサポートを備えた究極のJSONベースのノート作成アプリケーション。**
 
-**公式初回リリース: 2026年1月19日 月曜日 (KST)**
+現在のソースのバージョンと実行環境は [package.json](package.json) を参照してください。公開リリースの配布状況は以下で別に案内します。
 
 ---
 
-## 🛠️ インストールとセットアップ (v1.0.5)
+## 🛠️ インストールとセットアップ
 
-### 1. 💻 デスクトップアプリ (Windows, macOS, Linux) - **推奨**
-JSONOTEをデスクトップアプリとして利用する、最も安定した方法です。[リリースページ](../../releases)からダウンロードしてください。
-- **Windows**: `JSONOTE-Setup-1.0.5.exe` (インストーラー) または `.zip` (ポータブル)
-- **macOS**: `JSONOTE-1.0.5.dmg` (Intel/Apple Silicon 両対応) または `.zip`
-- **Linux**: `JSONOTE-1.0.5.AppImage` (ユニバーサルパッケージ) または `.tar.gz`
+### 1. 💻 デスクトップパッケージ (Windows, macOS, Linux)
+ダウンロード前に[公開リリース](https://github.com/hslcrb/jsonote/releases/latest)の Assets を確認してください。2026年12月7日に確認した最新公開リリース [v1.0.10](https://github.com/hslcrb/jsonote/releases/tag/v1.0.10) には、デスクトップのインストーラーが添付されていません。ローカルで実行する場合は、以下のソースビルド手順を利用してください。
+
+リポジトリには各プラットフォーム用の Electron パッケージ設定があります。設定の存在だけでは、インストーラーの公開やすべての OS での動作確認を意味しません。
 
 ### 2. 🐳 Docker (コンテナ)
 Docker環境で即座に実行可能です:
@@ -86,12 +84,17 @@ npm run start
 ---
 
 ## 📝 ドキュメント
+- [韓国語・英語・日本語の統合開発記録](docs/development/integrated-history.md): 実装の根拠、過去の変更と検証範囲。
 - 📘 [スタートガイド](./docs/GUIDE_ja.md)
 - ⚙️ [MCP セットアップガイド](./docs/MCP_SETUP_ja.md)
 - 🛡️ [セキュリティとプライバシー](./docs/SECURITY_ja.md)
 - 🤝 [貢献ガイド](./CONTRIBUTING_ja.md)
 
 ---
+
+## ビルドと配布の状況
+
+以前の Auto-CD ワークフローは現在 [auto-cd.yml.txt](.github/workflows/auto-cd.yml.txt) として保存されており、GitHub Actions が実行する YAML ワークフロー形式ではありません。ソースを push しただけでは、新しいデスクトップパッケージやコンテナイメージがビルドされたとは確認できません。バイナリを利用する前に、公開リリースの Assets とイメージタグを確認してください。
 
 ## ⚖️ ライセンス
 Licensed under the **Apache License 2.0**.

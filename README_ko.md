@@ -1,4 +1,4 @@
-# JSONOTE (v1.0.5)
+# JSONOTE
 
 <p align="center">
   <img src="public/logo.svg" alt="JSONOTE Logo" width="400">
@@ -7,23 +7,21 @@
 [![English](https://img.shields.io/badge/Language-English-blue)](./README.md) [![Japanese](https://i.namu.wiki/i/-6zD4tIyEplQ_Q44rBjydwhDQ1pOaig6biAKN_MiK01bU7T0_4iZg5IVcNyOzzUolTyLp8aAFKrjJhqutcQx74i37kT2DzzsROquAUrnNy7VFmpFuQTccFJT552leCkTpg9LDJgd2xNwWOv5NYZ15g.svg)](./README_ja.md)
 [![Version](https://img.shields.io/github/v/release/hslcrb/jsonote?color=green&label=Version)](https://github.com/hslcrb/jsonote/releases/latest)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Build Status](https://github.com/hslcrb/jsonote/actions/workflows/auto-cd.yml/badge.svg)](https://github.com/hslcrb/jsonote/actions)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey)](https://github.com/hslcrb/jsonote/releases/latest)
 [![Docker](https://img.shields.io/badge/Docker-ghcr.io-blue)](https://github.com/hslcrb/jsonote/pkgs/container/jsonote)
 
 > **GitHub 연동 및 MCP 지원을 갖춘 궁극의 JSON 기반 노트 애플리케이션.**
 
-**공식 첫 출시일: 2026년 1월 19일 월요일 (KST)**
+현재 소스 버전과 실행 환경은 [package.json](package.json)을 기준으로 확인합니다. 공개 릴리스의 배포 상태는 아래에 별도로 안내합니다.
 
 ---
 
-## 🛠️ 시작하기 (v1.0.5)
+## 🛠️ 시작하기
 
-### 1. 💻 데스크탑 앱 (Windows, macOS, Linux) - **권장**
-가장 빠르고 안정적인 방법입니다. [릴리즈 페이지](../../releases)에서 공식 데스크탑 클라이언트를 다운로드하세요.
-- **Windows**: `JSONOTE-Setup-1.0.5.exe` (설치형) 또는 `.zip` (무설치 포터블)
-- **macOS**: `JSONOTE-1.0.5.dmg` (Intel/Apple Silicon 공용) 또는 `.zip`
-- **Linux**: `JSONOTE-1.0.5.AppImage` (범용 실행 파일) 또는 `.tar.gz`
+### 1. 💻 데스크톱 패키지 (Windows, macOS, Linux)
+다운로드 전 [공개 릴리스](https://github.com/hslcrb/jsonote/releases/latest)의 Assets를 확인하세요. 2026년 12월 7일 확인한 최신 공개 릴리스 [v1.0.10](https://github.com/hslcrb/jsonote/releases/tag/v1.0.10)에는 데스크톱 설치 파일이 첨부되어 있지 않습니다. 로컬 실행은 아래 소스 빌드 안내를 이용하세요.
+
+저장소에는 세 운영체제용 Electron 패키징 설정이 있습니다. 설정이 존재한다는 사실만으로 설치 파일의 공개나 모든 운영체제에서의 동작 검증이 확인되지는 않습니다.
 
 ### 2. 🐳 Docker (컨테이너 배포)
 Docker 환경에서 즉시 실행이 가능합니다:
@@ -84,12 +82,17 @@ npm run start
 ---
 
 ## 📝 문서
+- [한국어·English·日本語 통합 개발기](docs/development/integrated-history.md): 구현 근거, 과거 변경과 검증 범위.
 - 📘 [시작 가이드](./docs/GUIDE_ko.md)
 - ⚙ [MCP 설정 가이드](./docs/MCP_SETUP_ko.md)
 - 🛡️ [보안 및 개인정보](./docs/SECURITY_ko.md)
 - 🤝 [기여 가이드](./CONTRIBUTING_ko.md)
 
 ---
+
+## 빌드와 배포 상태
+
+이전 Auto-CD 워크플로는 현재 [auto-cd.yml.txt](.github/workflows/auto-cd.yml.txt)로 보관되어 있으며 GitHub Actions가 실행하는 YAML 워크플로 형식이 아닙니다. 소스 푸시만으로 새 데스크톱 패키지나 컨테이너 이미지가 만들어졌다고 볼 수 없습니다. 바이너리를 이용하기 전에 공개 릴리스의 자산과 이미지 태그를 확인하세요.
 
 ## ⚖️ 라이선스
 Licensed under the **Apache License 2.0**.

@@ -15,3 +15,7 @@ Read the full README, all three CONTRIBUTING editions, package manifest and inte
 Checked the current public latest-release metadata and the source-tree destinations of the added manifest, history and archived-workflow links. The previous relative Releases link was a GitHub repository route, not a missing filesystem asset; it is now a clear public releases URL.
 
 No Electron packaging, Docker pull, dependency installation, application build, linter or platform runtime test was performed. Existing contribution-guide statements about automatic delivery describe the earlier workflow; the current README status is grounded in the inspected tree. The existing runtime requirement Node.js >=22.12.0 matches the current manifest.
+
+## Linked language editions
+
+The root README directly links its Korean and Japanese editions. Reviewing them found the same stale installer names, active-workflow badge and unsupported availability claim. Applied the same dated public-release observation, source-run fallback, archived-workflow status and integrated-history link in both languages. Read both translated READMEs in full; kept unrelated descriptions and commands intact. The added links resolve to the same inspected public source and release targets.
